@@ -1,0 +1,160 @@
+
+@media (max-width: 40em) {
+    .HomaPageMainImageRightContainer
+    
+     {
+        display: none;
+    }
+}
+
+@media (max-width: 40em) {
+ 
+    .HomaPageMainImageLeftContainer,
+    .backLotLeftHeaderH1,
+    .backLotLeftHeaderH3
+     {
+        min-width: 93vw;
+
+    }
+}
+
+body {
+    width: 98%;
+    box-shadow: gray 0px 0px 10px;
+    background-image: url("https://png.pngtree.com/thumb_back/fw800/background/20230722/pngtree-minimal-geometric-3d-background-with-golden-accent-for-luxurious-product-display-image_3784615.jpg");
+    background-position:top ;
+    
+    
+    justify-content: center;
+
+    display: flex;
+    flex-direction: column;
+    }
+
+.PageMainContainer {
+    margin-top: 3vh;
+    width: 100%;
+    /* border: red solid 3px; */
+    justify-self: center;
+}
+
+.VehiclesListContainerOnHomePage {
+    width: 95%;
+    display: flex;
+    /* border: orange solid 3px; */
+    justify-self: center;
+}
+
+.HomePageMainimageCentralContainer {
+    border: wheat solid 1px;
+    height: 80vh;
+    display: flex;
+    justify-content: center;
+    background-image: url('https://t4.ftcdn.net/jpg/06/92/61/21/360_F_692612180_XAUFLe7Mw3Vvef8H33QudG16RWh9H0d1.jpg');
+    background-size: cover;
+    flex-wrap: wrap;
+    align-content: center;
+}
+
+.HomaPageMainImageRightContainer {
+    width: 50%;
+    align-content: center;
+    margin-top:25vh;
+    flex-wrap: wrap;
+}
+
+.HomaPageMainImageLeftContainer {
+    width: 50%;
+    height: auto;
+    color: orange;
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 45px;
+    margin-top: 25vh;
+    align-self: center;
+    justify-self: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    display: flex;
+}
+
+.backLotLeftHeaderH1 {
+    color: black;
+    margin: 0px;
+    background-color: orange;
+    border: black solid 2px;
+    flex-wrap: wrap;
+    height: auto;
+    width: 60%;
+    font-size:larger;
+}
+
+.backLotLeftHeaderH3 {
+    color: orange;
+    margin: 0px;
+    font-size:large;
+    background-color: black;
+    border: orange solid 2px;
+    flex-wrap: wrap;
+    height: auto;
+    width: 60%;
+}
+
+.ImageLoopContainer {
+    width: 40vw;
+    height: 43vh;
+    border-radius: 10px;
+    align-self: center;
+    justify-self:last baseline;
+    margin-top: 10vh;
+    margin-left: 8vw;
+    flex-wrap: wrap;
+}
+
+.imageLoopVehiclesInfo {
+    color: orange;
+    text-shadow: black 2px 2px 2px;
+    width: 49%;
+    padding: 9px;
+    border: orange solid 2px;
+    border-radius: 10px;
+    box-shadow: wheat 0px 0px 10px;
+    flex-wrap: wrap;
+}
+
+.HomePageAllVehicleHeaderContainer {
+    margin-top: 3vh;
+    flex-wrap: wrap;
+}
+
+.HomePageListHeader {
+    color: wheat;
+    margin: 0px;
+    margin-left: 3vw;
+}
+
+/* All Category Pages Styles */
+
+.CatPageMainContainer {
+    border: wheat solid 2px;
+    width: 95vw;
+    display: block;
+    flex-wrap: wrap;
+    margin-top: 3vh
+}
+
+.VehicleTypeCategoryHeader {
+    color: wheat;
+    padding-left: 3vw;
+    border: wheat solid 1px;
+    box-shadow: wheat 0px 0px 5px;
+    text-shadow: black 1px 1px 5px;;
+}
+
+.CatVehcilesDisplayContainer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-top: 7vh;
+    flex-wrap: wrap;
+}
