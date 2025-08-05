@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import "./Styles/Pages.css";
 import Nav from "../Components/Nav";
+import Chatbot from "../Components/Chatbot";
 import { Link } from "react-router-dom";
 
 function Vans () {
@@ -55,7 +56,7 @@ function Vans () {
                         
                     </div>
 
-              
+              <Chatbot></Chatbot>
             </div>
         
         </>

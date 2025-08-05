@@ -5,7 +5,7 @@ import "./Styles/Pages.css";
 // Importing Components
 import Nav from "../Components/Nav";
 import VehicleList from "../Components/VehicleList.jsx";
-
+import Chatbot from "../Components/Chatbot";
 
 function Home() {
     const [vehicles, setVehicles] = useState([]);
@@ -31,7 +31,6 @@ function Home() {
 
     return (
         <div className="PageMainContainer">
-            
             <Nav />
 
             <div className="HomePageMainimageCentralContainer">
@@ -40,12 +39,12 @@ function Home() {
                     <h3 className="backLotLeftHeaderH3">Inventory Management System</h3>
                 </div>
                 <div className="HomaPageMainImageRightContainer">
-                    {vehicles.length > 0 && ( 
+                    {vehicles.length > 0 && (
                         <>
                             <h4 className="imageLoopVehiclesInfo">{vehicles[currentImageIndex].year} - {vehicles[currentImageIndex].make} {vehicles[currentImageIndex].model}</h4>
-                            <img 
-                                src={vehicles[currentImageIndex].image_url} 
-                                alt="Vehicle" 
+                            <img
+                                src={vehicles[currentImageIndex].image_url}
+                                alt="Vehicle"
                                 className="ImageLoopContainer"
                             />
                         </>
@@ -60,8 +59,11 @@ function Home() {
             <div className="VehiclesListContainerOnHomePage">
                 <VehicleList vehicles={vehicles} />
             </div>
+
+            <Chatbot />
         </div>
     );
 }
 
 export default Home;
+
