@@ -1,3 +1,4 @@
+/* eslint-disable react/prop-types */
 import { useState, useEffect } from "react";
 
 function SearchBar({ vehicles, setFilteredVehicles }) {
@@ -10,6 +11,7 @@ function SearchBar({ vehicles, setFilteredVehicles }) {
             vehicle.year?.toString().includes(searchQuery) ||
             vehicle.make?.toLowerCase().includes(searchQuery.toLowerCase()) ||
             vehicle.model?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            vehicle.type?.toLowerCase().includes(searchQuery.toLowerCase()) ||
             vehicle.color?.toLowerCase().includes(searchQuery.toLowerCase())
         );
         setFilteredVehicles(filtered);
