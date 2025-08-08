@@ -9,29 +9,31 @@ import Chatbot from "../Components/Chatbot";
 
 function Home() {
     const [vehicles, setVehicles] = useState([]);
+    const [filteredVehicles, setFilteredVehicles] = useState([]);
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
     useEffect(() => {
         axios.get("https://dot-auction-bk-end.onrender.com/")
             .then(response => {
                 setVehicles(response.data);
+                setFilteredVehicles(response.data); // Initialize filteredVehicles with all vehicles
             })
             .catch(error => console.error(error));
     }, []);
 
     useEffect(() => {
-        if (vehicles.length === 0) return;
+        if (filteredVehicles.length === 0) return;
 
         const interval = setInterval(() => {
-            setCurrentImageIndex((prevIndex) => (prevIndex + 1) % vehicles.length);
+            setCurrentImageIndex((prevIndex) => (prevIndex + 1) % filteredVehicles.length);
         }, 4000);
 
         return () => clearInterval(interval);
-    }, [vehicles]);
+    }, [filteredVehicles]);
 
     return (
         <div className="PageMainContainer">
-            <Nav />
+           <Nav vehicles={vehicles} setFilteredVehicles={setFilteredVehicles} />
 
             <div className="HomePageMainimageCentralContainer">
                 <div className="HomaPageMainImageLeftContainer">
@@ -39,11 +41,11 @@ function Home() {
                     <h3 className="backLotLeftHeaderH3">Inventory Management System</h3>
                 </div>
                 <div className="HomaPageMainImageRightContainer">
-                    {vehicles.length > 0 && (
+                    {filteredVehicles.length > 0 && (
                         <>
-                            <h4 className="imageLoopVehiclesInfo">{vehicles[currentImageIndex].year} - {vehicles[currentImageIndex].make} {vehicles[currentImageIndex].model}</h4>
+                            <h4 className="imageLoopVehiclesInfo">{filteredVehicles[currentImageIndex].year} - {filteredVehicles[currentImageIndex].make} {filteredVehicles[currentImageIndex].model}</h4>
                             <img
-                                src={vehicles[currentImageIndex].image_url}
+                                src={filteredVehicles[currentImageIndex].image_url}
                                 alt="Vehicle"
                                 className="ImageLoopContainer"
                             />
@@ -57,7 +59,7 @@ function Home() {
             </div>
 
             <div className="VehiclesListContainerOnHomePage">
-                <VehicleList vehicles={vehicles} />
+                <VehicleList vehicles={filteredVehicles} />
             </div>
 
             <Chatbot />
@@ -66,4 +68,3 @@ function Home() {
 }
 
 export default Home;
-
